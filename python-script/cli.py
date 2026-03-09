@@ -14,7 +14,7 @@ def ask(question, options):
         print(f"Ошибка. Введите число от 1 до {len(options)}.")
 
 def start_expert_system():
-    print("=== ЭКСПЕРТНАЯ СИСТЕМА ОЦЕНКИ ЗЕМЕЛЬНОГО УЧАСТКА ===")
+    print("Экспертная система оценки земельного участка ")
     print("Ответьте на вопросы, и система предложит оптимальный сценарий использования участка.\n")
 
     answers = {}
@@ -82,7 +82,7 @@ def start_expert_system():
     ])
 
     print("\n" + "*"*50)
-    print("ЗАПУСК ДВИЖКА ЛОГИЧЕСКОГО ВЫВОДА...")
+    print("Подсчёт...")
     print("*"*50 + "\n")
     time.sleep(1)
 
@@ -93,7 +93,7 @@ def start_expert_system():
     engine.get_final_recommendation()
 
     print("=" * 56)
-    print("КАТЕГОРИАЛЬНАЯ ОЦЕНКА")
+    print("Оценка:")
     print("=" * 56)
     for category in engine.category_results.values():
         print(f"- {category.title}: {category.level}")
@@ -101,7 +101,7 @@ def start_expert_system():
 
     if engine.recommendations:
         print("\n" + "=" * 56)
-        print("РЕКОМЕНДАЦИИ")
+        print("Рекомендации: ")
         print("=" * 56)
         for index, recommendation in enumerate(engine.recommendations, start=1):
             print(f"\n{index}. {recommendation['label']} ({recommendation['score']} баллов)")

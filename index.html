@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ЭС: Оценка земельного участка</title>
+		<link rel="stylesheet" href="./styles/styles.css" />
+	</head>
+	<body>
+		<main class="page">
+			<section class="hero">
+				<p class="eyebrow">Экспертная система</p>
+				<h1>Оценка земельного участка</h1>
+				<p class="subtitle">
+					Браузерная демо-версия. Она собирает ответы по участку и выдает наиболее вероятный сценарий использования:
+					ПМЖ, дача, ЛПХ, инвестиция или отказ от покупки.
+				</p>
+			</section>
+
+			<form id="expert-form" class="layout">
+				<section class="panel">
+					<h2>Юридический статус</h2>
+					<label>
+						<span>Категория земли</span>
+						<select id="q_category">
+							<option value="izhs">ИЖС</option>
+							<option value="snt">СНТ</option>
+							<option value="lph">ЛПХ</option>
+						</select>
+					</label>
+					<label>
+						<span>Охранные зоны / ЗОУИТ</span>
+						<select id="q_zouit">
+							<option value="no">Нет</option>
+							<option value="yes">Да</option>
+						</select>
+					</label>
+				</section>
+
+				<section class="panel">
+					<h2>Инфраструктура</h2>
+					<label>
+						<span>Магистральный газ</span>
+						<select id="q_gas">
+							<option value="yes">Да</option>
+							<option value="no">Нет</option>
+						</select>
+					</label>
+					<label>
+						<span>Электричество 15 кВт+</span>
+						<select id="q_elec">
+							<option value="yes">Да</option>
+							<option value="no">Нет</option>
+						</select>
+					</label>
+					<label>
+						<span>Подъездные пути</span>
+						<select id="q_road">
+							<option value="asphalt">Асфальт</option>
+							<option value="ground">Грунт</option>
+						</select>
+					</label>
+					<label>
+						<span>Качество сотовой связи</span>
+						<select id="q_internet">
+							<option value="4g">4G</option>
+							<option value="dead">Глухая зона</option>
+						</select>
+					</label>
+				</section>
+
+				<section class="panel">
+					<h2>Физический потенциал</h2>
+					<label>
+						<span>Рельеф участка</span>
+						<select id="q_relief">
+							<option value="flat">Ровный</option>
+							<option value="slope">Уклон</option>
+						</select>
+					</label>
+					<label>
+						<span>Уровень грунтовых вод</span>
+						<select id="q_water">
+							<option value="dry">Сухо</option>
+							<option value="swamp">Болото</option>
+						</select>
+					</label>
+					<label>
+						<span>Площадь участка</span>
+						<select id="q_area">
+							<option value="small">&lt; 6 соток</option>
+							<option value="medium">6-15 соток</option>
+							<option value="large">&gt; 15 соток</option>
+						</select>
+					</label>
+					<label>
+						<span>Форма участка</span>
+						<select id="q_shape">
+							<option value="square">Квадратный</option>
+							<option value="narrow">Узкий</option>
+						</select>
+					</label>
+				</section>
+
+				<section class="panel">
+					<h2>Локация и экология</h2>
+					<label>
+						<span>Удаленность от города</span>
+						<select id="q_distance">
+							<option value="close">Близко</option>
+							<option value="far">Далеко</option>
+						</select>
+					</label>
+					<label>
+						<span>Окружение / соседи</span>
+						<select id="q_eco">
+							<option value="forest">Лес</option>
+							<option value="built">Плотная застройка</option>
+						</select>
+					</label>
+					<label>
+						<span>Школы, аптеки, магазины</span>
+						<select id="q_social">
+							<option value="near">Рядом</option>
+							<option value="far">Далеко</option>
+						</select>
+					</label>
+					<label>
+						<span>Общественный транспорт</span>
+						<select id="q_transport">
+							<option value="station">Ж/Д станция или маршрут</option>
+							<option value="none">Нет</option>
+						</select>
+					</label>
+				</section>
+
+				<div class="actions">
+					<button type="submit">Оценить участок</button>
+				</div>
+			</form>
+
+			<section id="result" class="result-panel"></section>
+		</main>
+
+		<script src="./js/tree-solver.js"></script>
+	</body>
+</html>
